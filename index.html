@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Indian Highway Drive - Ads Fully Restored</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.unityads.unity3d.com/js/unity-ads.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0a0e17;
+            font-family: 'Rajdhani', sans-serif;
+        }
+        #canvas-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        /* Premium Dashboard Wrapper */
+        .terminal-panel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            background: radial-gradient(circle at center, rgba(16, 24, 48, 0.95) 0%, rgba(5, 8, 18, 0.99) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px 20px;
+            color: #fff;
+            overflow-y: auto;
+        }
+        
+        /* Modern High-Tech Header */
+        .header-text {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 16px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.1), inset 0 0 15px rgba(0, 240, 255, 0.05);
+        }
+        .header-text h1 {
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #00f0ff;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+            text-transform: uppercase;
+        }
+        #daily-banner {
+            margin-top: 12px;
+            background: linear-gradient(90deg, #ffcc00, #ff9900);
+            color: #000;
+            padding: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(255, 204, 0, 0.3);
+            transition: transform 0.2s;
+        }
+        #daily-banner:active {
+            transform: scale(0.98);
+        }
+
+        .center-dashboard {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        /* Wallet UI Node */
+        .wallet-node {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            margin-bottom: 24px;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+            font-weight: 700;
+            background: rgba(255, 215, 0, 0.06);
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        /* Symmetric Neo-Grid */
+        .grid-menu-matrix {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        /* Master Cyber Button Core Styling */
+        .btn-matrix {
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e0e6ed;
+            padding: 14px 10px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-align: center;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-matrix:active {
+            transform: scale(0.96);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #ffffff;
+        }
+        
+        /* Feature Specific Color Codes */
+        #tab-garage { border-color: rgba(0, 240, 255, 0.4); color: #00f0ff; }
+        #tab-upgrade { border-color: rgba(157, 78, 221, 0.5); color: #b5179e; }
+        #tab-bet { border-color: rgba(255, 75, 75, 0.4); color: #ff4b4b; }
+        #tab-loot { border-color: rgba(57, 255, 20, 0.4); color: #39ff14; }
+
+        #lucky-spin-btn {
+            grid-column: span 2;
+            background: linear-gradient(90deg, rgba(255,204,0,0.1), rgba(255,153,0,0.1));
+            border: 1px solid #ffcc00;
+            color: #ffcc00;
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.4);
+        }
+        #ad-free-coins-btn {
+            grid-column: span 2;
+            background: linear-gradient(90deg, rgba(57,255,20,0.1), rgba(0,240,255,0.1));
+            border: 1px solid #39ff14;
+            color: #39ff14;
+            text-shadow: 0 0 8px rgba(57, 255, 20, 0.4);
+        }
+        
+        /* Massive Call-To-Action Launch Button */
+        #launch-mission-btn {
+            grid-column: span 2;
+            background: linear-gradient(90deg, #00f0ff 0%, #0072ff 100%);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 900;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            letter-spacing: 2px;
+            box-shadow: 0 8px 25px rgba(0, 240, 255, 0.3);
+            margin-top: 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        #launch-mission-btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 4px 10px rgba(0, 240, 255, 0.5);
+        }
+        
+        /* Modern Overlay Sub-Panels */
+        .sub-panel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(6, 10, 23, 0.98);
+            z-index: 20;
+            display: none;
+            flex-direction: column;
+            padding: 28px 20px;
+            color: #fff;
+        }
+        .sub-panel-title {
+            font-family: 'Orbitron', sans-serif;
+            color: #00f0ff;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+        }
+        .scrollable-holder {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding-right: 4px;
+        }
+        .scrollable-holder::-webkit-scrollbar {
+            width: 4px;
+        }
+        .scrollable-holder::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+        
+        /* Premium Shop Node Item Box */
+        .grid-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 16px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 12px;
+            transition: border-color 0.2s;
+        }
+        .grid-box:hover {
+            border-color: rgba(0, 240, 255, 0.2);
+        }
+        .grid-box b {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            color: #f0f4f8;
+        }
+        .btn-action {
+            font-family: 'Orbitron', sans-serif;
+            background: #00f0ff;
+            border: none;
+            color: #000;
+            padding: 10px 16px;
+            font-weight: 900;
+            font-size: 0.75rem;
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 240, 255, 0.2);
+            transition: all 0.2s;
+        }
+        .btn-action:active {
+            transform: scale(0.93);
+        }
+        .btn-close {
+            font-family: 'Orbitron', sans-serif;
+            background: transparent;
+            color: #ff4b4b;
+            border: 1px solid rgba(255, 75, 75, 0.3);
+            padding: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            width: 100%;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+        .btn-close:active {
+            background: rgba(255, 75, 75, 0.1);
+        }
+        
+        /* Terminals / Modals */
+        #gameover-terminal, #pause-modal, #revive-terminal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 5, 12, 0.96);
+            z-index: 999;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+        #gameover-terminal h1, #revive-terminal h1, #pause-modal h2 {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(255, 51, 51, 0.4);
+            margin-bottom: 10px;
+        }
+        
+        /* Dynamic HUD Bar Interface */
+        #game-hud {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+            display: none;
+        }
+        .hud-top-bar {
+            position: absolute;
+            top: 14px;
+            width: calc(100% - 24px);
+            left: 12px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            pointer-events: auto;
+        }
+        .hud-pill {
+            background: rgba(10, 15, 30, 0.75);
+            border: 1px solid rgba(255, 254, 255, 0.1);
+            color: #00f0ff;
+            padding: 8px;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        .hud-pill.span-two {
+            grid-column: span 2;
+        }
+        .hud-pill.pause-btn {
+            border-color: rgba(255, 75, 75, 0.4);
+            color: #ff4b4b;
+            cursor: pointer;
+        }
+
+        #near-miss-pop {
+            position: absolute;
+            top: 25%; 
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            color: #ffcc00;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            text-shadow: 0 0 20px rgba(255, 204, 0, 0.6);
+            z-index: 100;
+            display: none;
+            transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+        #combo-pop {
+            position: absolute;
+            top: 32%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #39ff14;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            display: none;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+            z-index: 100;
+        }
+
+        /* Lane Click Framework */
+        .lane-touch-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            display: flex;
+            pointer-events: auto;
+        }
+        .lane-click-zone {
+            flex: 1;
+            height: 100%;
+            background: transparent;
+        }
+
+        /* Fortune Multiplier Wheel Structuring */
+        #multiplier-wheel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 8, 18, 0.98);
+            z-index: 500;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            padding: 20px;
+        }
+        .wheel-container {
+            position: relative;
+            width: 230px;
+            height: 230px;
+            margin: 30px 0;
+        }
+        .spin-wheel-element {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid #ffd700;
+            background: conic-gradient(
+                #ff3333 0deg 90deg, 
+                #ffcc00 90deg 180deg, 
+                #39ff14 180deg 270deg, 
+                #00f0ff 270deg 360deg
+            );
+            transition: transform 3.5s cubic-bezier(0.1, 0.8, 0.1, 1);
+        }
+        .wheel-pointer {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-top: 24px solid #ffd700;
+            z-index: 510;
+        }
+        .wheel-labels {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: #000;
+        }
+        .wl-1 { position: absolute; top: 35px; left: 145px; transform: rotate(45deg); }
+        .wl-2 { position: absolute; top: 140px; left: 140px; transform: rotate(135deg); }
+        .wl-3 { position: absolute; top: 140px; left: 55px; transform: rotate(225deg); }
+        .wl-5 { position: absolute; top: 40px; left: 55px; transform: rotate(315deg); }
+
+        #hud-fuel-bar {
+            width: 55px; height: 8px; background: rgba(255,255,255,0.1); border: 1px solid #ffcc00; display: inline-block; border-radius: 4px; overflow: hidden;
+        }
+        #hud-fuel-fill {
+            width: 100%; height: 100%; background: linear-gradient(90deg, #ffcc00, #ff9900); transition: width 0.1s linear;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="canvas-wrapper"></div>
+    <div id="near-miss-pop">🔥 ULTRA NEAR MISS! +50</div>
+    <div id="combo-pop">COMBO X1</div>
+
+    <div id="road-touch-grid" class="lane-touch-container" style="display:none;">
+        <div class="lane-click-zone" id="zone-left"></div>
+        <div class="lane-click-zone" id="zone-center"></div>
+        <div class="lane-click-zone" id="zone-right"></div>
+    </div>
+
+    <div id="setup-menu-panel" class="terminal-panel">
+        <div class="header-text">
+            <h1>INDIAN HIGHWAY DRIVE</h1>
+            <div id="daily-banner">🎁 CLAIM DAILY MATRIX REWARD (+100 COINS)</div>
+        </div>
+
+        <div class="center-dashboard">
+            <div class="wallet-node">🪙 <span id="menu-coins-val">1500</span> CR</div>
+            <div id="fuel-warning" style="color:#ff4b4b; font-family:'Orbitron'; font-size:0.75rem; margin-bottom:8px; font-weight:bold; letter-spacing:1px;"></div>
+            
+            <div class="grid-menu-matrix">
+                <button class="btn-matrix" id="tab-garage">🎨 VIP Garage</button>
+                <button class="btn-matrix" id="tab-upgrade">⚡ Tuning Lab</button>
+                <button class="btn-matrix" id="tab-bet">🎲 Double Shart</button>
+                <button class="btn-matrix" id="tab-loot">箱 Mystery Box</button>
+                <button class="btn-matrix" id="lucky-spin-btn">🎰 LUCKY SPIN WHEEL (150 COINS)</button>
+                <button class="btn-matrix" id="ad-free-coins-btn">📺 FREE RECHARGE CREDITS (+200)</button>
+                <button class="btn-matrix" id="launch-mission-btn">🚀 INITIALIZE CORE ENGINE</button>
+            </div>
+        </div>
+
+        <div style="text-align: center; font-size: 0.7rem; color: rgba(255,255,255,0.3); letter-spacing: 2px; font-family:'Orbitron';">
+            v4.2.0 CORE SYSTEMS ENGINE INTEGRATED
+        </div>
+    </div>
+
+    <div id="sub-bet" class="sub-panel-overlay">
+        <div class="sub-panel-title">🎲 SYSTEMS RISK MECHANIC</div>
+        <div style="text-align:center; margin: 25px 0; line-height:1.8rem; font-size:0.95rem;">
+            <p>Risk 100 Credits! Survive the premium grid highway for over <b>30 Seconds</b> to harvest a <b>200 Coin Reward</b> instantly.</p>
+            <p style="margin-top:15px; color:#ffcc00; font-family:'Orbitron'; font-size:0.8rem;">BET POSITION: <span id="bet-status-lbl" style="color:#ff4b4b;">NO SYSTEM BONDED</span></p>
+        </div>
+        <button class="btn-matrix" id="place-bet-btn" style="background:#ffcc00; color:#000; padding:15px; width:100%; font-size:0.9rem; margin-bottom:14px; border:none; font-family:'Orbitron'; font-weight:900;">BOND 100 CREDITS</button>
+        <button class="btn-close" id="close-bet-btn">RETURN TO DASHBOARD</button>
+    </div>
+
+    <div id="sub-loot" class="sub-panel-overlay">
+        <div class="sub-panel-title">📦 ENCRYPTED LOOT CRATES</div>
+        <div style="text-align:center; margin: 30px 0;">
+            <p style="margin-bottom:20px; font-size:0.95rem;">De-crypt high priority tactical drops containing active shielding, massive jackpots or core fuel injections.</p>
+            <button class="btn-matrix" id="buy-loot-btn" style="background:#ff3333; color:#fff; border-color:#fff; padding:16px; width:100%; font-size:0.9rem; box-shadow:0 0 20px rgba(255,51,51,0.4); font-family:'Orbitron'; font-weight:900;">DE-CRYPT DROP (200 C)</button>
+        </div>
+        <button class="btn-close" id="close-loot-btn">CLOSE DEPOT</button>
+    </div>
+
+    <div id="multiplier-wheel-overlay">
+        <h2 style="color: #ffd700;">🎰 LUCKY MULTIPLIER SPIN</h2>
+        <p style="margin-top: 5px; font-size: 1rem;">Base Yield: <span id="base-prize-txt" style="color:#39ff14; font-weight:bold;">0</span> Coins</p>
+        
+        <div class="wheel-container">
+            <div class="wheel-pointer"></div>
+            <div class="spin-wheel-element" id="actual-wheel">
+                <div class="wheel-labels">
+                    <div class="wl-1">2x</div>
+                    <div class="wl-2">3x</div>
+                    <div class="wl-3">1x</div>
+                    <div class="wl-5">5x</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 12px;">
+            <button class="btn-matrix" id="trigger-wheel-spin-btn" style="background:#ffd700; color:#000; border:none;">📺 MULTIPLY CORE YIELD (ADS)</button>
+            <button class="btn-matrix" id="skip-wheel-spin-btn" style="background:rgba(255,255,255,0.05); color:#fff;">EXTRACT BASE VALUE ONLY</button>
+            <button class="btn-matrix" id="claim-final-coins-btn" style="background:#39ff14; color:#000; border:none; display:none;">🎁 HARVEST CREDITS</button>
+        </div>
+    </div>
+
+    <div id="game-hud">
+        <div class="hud-top-bar">
+            <div class="hud-pill">🪙 <span id="hud-coins-val">0</span></div>
+            <div class="hud-pill">⏱️ <span id="hud-score-val">0s</span></div>
+            <div class="hud-pill">⚡ <span id="hud-speed-val">100 km/h</span></div>
+            <div class="hud-pill span-two">⛽ <div id="hud-fuel-bar"><div id="hud-fuel-fill"></div></div></div>
+            <div class="hud-pill pause-btn" id="hud-pause-btn">PAUSE</div>
+        </div>
+        <div style="position:absolute; top:95px; left:12px; width:calc(100% - 24px); display:flex; justify-content:space-between;" id="hud-lower-row">
+            <div class="hud-pill" style="color:#ff3333; background:rgba(0,0,0,0.6);" id="hud-hearts-val">❤️❤️❤️</div>
+            <div style="display:flex; gap:5px;" id="perks-display"></div>
+        </div>
+    </div>
+
+    <div id="sub-garage" class="sub-panel-overlay">
+        <div class="sub-panel-title">🎨 VIP CHASSIS WRAPS & SPECTRUMS</div>
+        <div class="scrollable-holder" id="garage-holder"></div>
+        <button class="btn-close" id="close-garage-btn">APPLY DESIGN CHANGES</button>
+    </div>
+
+    <div id="sub-upgrade" class="sub-panel-overlay">
+        <div class="sub-panel-title">⚡ TUNING LAB & MECHANICAL BENCH</div>
+        <div class="scrollable-holder">
+            <div class="grid-box">
+                <div><b>STEERING MATRIX LERPING</b><br><span id="handling-lvl-txt" style="color:#00f0ff;">Lvl 1</span></div>
+                <button class="btn-action" id="upgrade-handling-action">TUNE (500 C)</button>
+            </div>
+            <div class="grid-box">
+                <div><b>TOP VELOCITY CALIBRATION</b><br><span id="speed-lvl-txt" style="color:#00f0ff;">Lvl 1</span></div>
+                <button class="btn-action" id="upgrade-speed-action">BOOST (600 C)</button>
+            </div>
+            <div class="grid-box">
+                <div><b>⛽ DYNAMIC INSTANT REFUEL</b><br>Refill core fuel grids to max frameworks.</div>
+                <button class="btn-action" id="refuel-tank-action" style="background:#ffcc00;">FILL (200 C)</button>
+            </div>
+            <div class="grid-box">
+                <div><b>🧲 COIN COBALT MAGNET INJECTOR</b><br><span id="status-magnet" style="color:#ffcc00;">OFFLINE</span></div>
+                <button class="btn-action" id="buy-magnet-btn">FIT (500 C)</button>
+            </div>
+            <div class="grid-box">
+                <div><b>🛡️ PLASMA ENERGY SHIELD FRAME</b><br><span id="status-shield" style="color:#ffcc00;">OFFLINE</span></div>
+                <button class="btn-action" id="buy-shield-btn">FIT (700 C)</button>
+            </div>
+            <div class="grid-box">
+                <div><b>🚀 NITRO VALVES FLUID TANK</b><br><span id="status-nitro" style="color:#ffcc00;">OFFLINE</span></div>
+                <button class="btn-action" id="buy-nitro-btn">FIT (400 C)</button>
+            </div>
+        </div>
+        <button class="btn-close" id="close-upgrade-btn">RETURN TO LOBBY</button>
+    </div>
+
+    <div id="revive-terminal" style="color:#ff3333;">
+        <h1>CRITICAL CRASH</h1>
+        <p style="color:rgba(255,255,255,0.7); font-size:0.9rem; margin:15px 0; text-align:center;">Deploy fallback recovery sequence to fix chassis structures and resume drive instantly?</p>
+        <button class="btn-matrix" id="btn-revive-ad" style="width:100%; max-width:300px; background:#39ff14; color:#000; border:none; font-family:'Orbitron'; font-weight:900;">📺 DEPLOY AD RECOVERY REPAIR</button>
+        <button class="btn-matrix" id="btn-skip-revive" style="width:100%; max-width:300px; background:rgba(255,255,255,0.05); color:#fff; margin-top:12px;">TERMINATE BOND</button>
+    </div>
+
+    <div id="gameover-terminal" style="color:#ff3333;">
+        <h1>DRIVE ENDED</h1>
+        <div id="bet-outcome-msg" style="font-family:'Orbitron'; font-size:0.9rem; font-weight:bold; margin-bottom:12px;"></div>
+        
+        <div style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,204,0,0.2); padding:20px; width:100%; max-width:320px; margin-bottom:20px; font-size:0.9rem; line-height:2rem; border-radius:12px; font-family:'Orbitron'; color:#f0f4f8;">
+            • TOTAL TIME SURVIVED : <span id="final-score-lbl" style="color:#00f0ff;">0</span> SECS<br>
+            • COINS EXTRACTED RUN : <span id="final-coins-lbl" style="color:#ffd700;">0</span> CR
+        </div>
+
+        <button class="btn-matrix" id="btn-double-coins-ad" style="width:100%; max-width:300px; background:#ffcc00; color:#000; margin-bottom:12px; border:none; font-family:'Orbitron'; font-weight:900;">🎰 MULTIPLY RUN VALUES X5 (ADS)</button>
+        <button class="btn-matrix" id="btn-reboot-run" style="width:100%; max-width:300px; background:linear-gradient(90deg, #ff3333, #aa1111); color:#fff; border:none; font-family:'Orbitron';">REBOOT SYS ENGINE</button>
+    </div>
+
+    <div id="pause-modal" style="color:#ffcc00;">
+        <h2>SYS PAUSED</h2>
+        <div style="display:flex; flex-direction:column; gap:14px; width:100%; max-width:260px; margin-top:20px;">
+            <button class="btn-matrix" id="pause-resume-btn" style="background:#00f0ff; color:#000; border:none; font-family:'Orbitron'; font-weight:900;">RESUME SIMULATION</button>
+            <button class="btn-matrix" id="pause-quit-btn" style="color:#ff4b4b; border-color:rgba(255,75,75,0.4);">FORCE TERMINATE</button>
+        </div>
+    </div>
+
+    <script>
+    // ==========================================
+    // 1. CORE CONFIGURATION & GAME STATE
+    // ==========================================
+    const UnityAdsConfig = {
+        gameId: '800076888', 
+        rewardedPlacementId: 'Rewarded_Android',
+        interstitialPlacementId: 'Interstitial_Android',
+        testMode: false 
+    };
+
+    const GameState = {
+        isPlaying: false, 
+        isGameOver: false, 
+        isPaused: false,
+        coins: 1800, 
+        totalScore: 0, 
+        currentLane: 1, 
+        playerHP: 3,
+        lastSpawnTime: 0, 
+        scoreTimerTracker: 0,
+        equippedColor: '#ff2222', 
+        dailyClaimed: false, 
+        hasRevivedThisRun: false,
+        baseSpeed: 0.38, 
+        currentSpeedMultiplier: 1.0, 
+        fuel: 100,
+        
+        handlingLvl: 1, 
+        speedLvl: 1,
+        perkMagnetOwned: false, 
+        perkShieldOwned: false, 
+        perkNitroOwned: false,
+        betActive: false, 
+        comboCount: 0, 
+        lastNearMissTime: 0,
+
+        currentSpinReward: 0, 
+        currentMultiplier: 1, 
+        coinsCollectedThisRun: 0,
+        skins: [
+            { name: "🚗 Royal Standard", color: "#00f0ff" },
+            { name: "👑 Golden Luxury (1000 C)", color: "#ffd700", price: 1000, purchased: false },
+            { name: "🔥 Crimson Nitro (1500 C)", color: "#ff2222", price: 1500, purchased: false }
+        ]
+    };
+
+    // Local Storage Se Data Load Karna
+    if(localStorage.getItem('indian_highway_coins')) {
+        GameState.coins = parseInt(localStorage.getItem('indian_highway_coins'));
+        GameState.handlingLvl = parseInt(localStorage.getItem('indian_highway_handling') || "1");
+        GameState.speedLvl = parseInt(localStorage.getItem('indian_highway_speed') || "1");
+    }
+
+    function saveStateToStorage() {
+        localStorage.setItem('indian_highway_coins', GameState.coins);
+        localStorage.setItem('indian_highway_handling', GameState.handlingLvl);
+        localStorage.setItem('indian_highway_speed', GameState.speedLvl);
+    }
+
+    // ==========================================
+    // 2. UNITY ADS WEB SDK ENGINE INTEGRATION
+    // ==========================================
+    function initUnityAdsSystem() {
+        if (typeof UnityAds !== 'undefined') {
+            UnityAds.initialize(UnityAdsConfig.gameId, UnityAdsConfig.testMode, {
+                onComplete: () => console.log('Unity Web SDK Initialization Successful!'),
+                onFailed: (error, message) => console.error(`Unity Web SDK Init Failed: ${message}`)
+            });
+        } else {
+            console.warn("Unity Ads Variable directly not accessible on this wrapper.");
+        }
+    }
+
+    function launchUnityVideoAdPlacement(placementId, successCallback) {
+        if (typeof UnityAds !== 'undefined' && UnityAds.isReady(placementId)) {
+            UnityAds.show(placementId, {
+                onStart: () => { GameState.isPaused = true; console.log('Ad stream triggered.'); },
+                onComplete: () => {
+                    GameState.isPaused = false;
+                    console.log('Ad completed successfully.');
+                    successCallback();
+                },
+                onFailed: (error, message) => {
+                    GameState.isPaused = false;
+                    console.error('Ad playback broken: ' + message);
+                    successCallback();
+                }
+            });
+        } else {
+            console.log("Unity Placement not ready/detected. Triggering direct backup success.");
+            successCallback();
+        }
+    }
+
+    // Initialize Ads on App Boot up
+    initUnityAdsSystem();
+
+    // ==========================================
+    // 3. UI & DASHBOARD MANAGEMENT
+    // ==========================================
+    const structuralLaneVectors = [-2.6, 0.0, 2.6]; 
+    let mainScene, mainCamera, mainRenderer;
+    let runwayTracksArray = [], activeEntitiesArray = [], goldCoinsArray = [];
+    let playerVehicleMesh = null;
+
+    function updateDashboardWalletBalances() {
+        document.getElementById('menu-coins-val').innerText = GameState.coins;
+        document.getElementById('hud-coins-val').innerText = GameState.coins;
+        
+        document.getElementById('handling-lvl-txt').innerText = `Lvl ${GameState.handlingLvl}`;
+        document.getElementById('speed-lvl-txt').innerText = `Lvl ${GameState.speedLvl}`;
+        
+        document.getElementById('status-magnet').innerText = GameState.perkMagnetOwned ? "ONLINE" : "OFFLINE";
+        document.getElementById('status-shield').innerText = GameState.perkShieldOwned ? "ONLINE" : "OFFLINE";
+        document.getElementById('status-nitro').innerText = GameState.perkNitroOwned ? "ONLINE" : "OFFLINE";
+        
+        if(GameState.fuel <= 0) {
+            document.getElementById('fuel-warning').innerText = "⚠️ RESERVE FUEL DEPLETED! FILL REFUEL GRIDS!";
+            document.getElementById('launch-mission-btn').disabled = true;
+            document.getElementById('launch-mission-btn').style.background = "#222";
+        } else {
+            document.getElementById('fuel-warning').innerText = "";
+            document.getElementById('launch-mission-btn').disabled = false;
+            document.getElementById('launch-mission-btn').style.background = "linear-gradient(90deg, #00f0ff 0%, #0072ff 100%)";
+        }
+        saveStateToStorage();
+    }
+
+    // ==========================================
+    // 4. THREE.JS 3D ASSETS GENERATION
+    // ==========================================
+    function createCoinMesh() {
+        const coinGroup = new THREE.Group();
+        const geom = new THREE.CylinderGeometry(0.32, 0.32, 0.08, 14);
+        geom.rotateX(Math.PI / 2);
+        const mat = new THREE.MeshStandardMaterial({ color: '#ffff00', emissive: '#444400', metalness: 0.4, roughness: 0.2 });
+        const mesh = new THREE.Mesh(geom, mat);
+        mesh.position.y = 0.35;
+        coinGroup.add(mesh);
+        return coinGroup;
+    }
+
+    function create3DTreeMesh() {
+        const treeGroup = new THREE.Group();
+        const heightMultiplier = 0.7 + Math.random() * 1.5; 
+        const radiusMultiplier = 0.6 + Math.random() * 0.8; 
+
+        const trunkGeom = new THREE.CylinderGeometry(0.15 * radiusMultiplier, 0.2 * radiusMultiplier, 1.5 * heightMultiplier, 8);
+        const trunkMat = new THREE.MeshStandardMaterial({ color: '#5a2a18', roughness: 0.9 });
+        const trunk = new THREE.Mesh(trunkGeom, trunkMat);
+        trunk.position.y = (1.5 * heightMultiplier) / 2;
+        treeGroup.add(trunk);
+
+        const leavesGeom = new THREE.ConeGeometry(1.0 * radiusMultiplier, 2.5 * heightMultiplier, 8);
+        const leavesMat = new THREE.MeshStandardMaterial({ color: Math.random() > 0.5 ? '#1b5e20' : '#2e7d32', roughness: 0.6 });
+        const leaves = new THREE.Mesh(leavesGeom, leavesMat);
+        leaves.position.y = (1.5 * heightMultiplier) + (2.5 * heightMultiplier) / 3;
+        treeGroup.add(leaves);
+
+        return treeGroup;
+    }
+
+    function createDetailedRandomTrafficMesh() {
+        const trafficGroup = new THREE.Group();
+        const professionalColors = ['#1a1a1a', '#d32f2f', '#1976d2', '#f57c00', '#388e3c'];
+        const randomColor = professionalColors[Math.floor(Math.random() * professionalColors.length)];
+        
+        const bodyMat = new THREE.MeshStandardMaterial({ color: randomColor, metalness: 0.8, roughness: 0.1 });
+        const glassMat = new THREE.MeshStandardMaterial({ color: '#111111', metalness: 0.9, roughness: 0.05 });
+        const lightMat = new THREE.MeshBasicMaterial({ color: '#00ffff' }); 
+        
+        const baseChassis = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.38, 2.6), bodyMat);
+        baseChassis.position.y = 0.25;
+        trafficGroup.add(baseChassis);
+        
+        const aeroCabin = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.38, 1.3), bodyMat);
+        aeroCabin.position.set(0, 0.55, -0.1);
+        trafficGroup.add(aeroCabin);
+
+        const windshield = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.3, 0.4), glassMat);
+        windshield.position.set(0, 0.55, 0.58);
+        windshield.rotation.x = 0.3; 
+        trafficGroup.add(windshield);
+        
+        const headlightR = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.1, 0.1), lightMat);
+        headlightR.position.set(0.5, 0.25, 1.28);
+        trafficGroup.add(headlightR);
+
+        const headlightL = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.1, 0.1), lightMat);
+        headlightL.position.set(-0.5, 0.25, 1.28);
+        trafficGroup.add(headlightL);
+        
+        const scale = 0.95 + Math.random() * 0.15;
+        trafficGroup.scale.set(scale, scale, scale);
+        
+        return { mesh: trafficGroup, radiusX: 0.7 * scale, radiusZ: 1.3 * scale };
+    }
+
+    function createPlayerCarMesh(carColor) {
+        const carGroup = new THREE.Group();
+        const bodyMat = new THREE.MeshStandardMaterial({ color: carColor, roughness: 0.1, metalness: 0.5 });
+        const bodyMesh = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.35, 2.5), bodyMat); bodyMesh.position.y = 0.25; carGroup.add(bodyMesh);
+        const cabinMesh = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.35, 1.2), new THREE.MeshStandardMaterial({ color: '#111', roughness: 0.1 })); cabinMesh.position.set(0, 0.6, -0.1); carGroup.add(cabinMesh);
+        return carGroup;
+    }
+
+    // ==========================================
+    // 5. WORLD BUILDER & INITIALIZATION
+    // ==========================================
+    function buildThreeEngineWorld() {
+        const viewportWrap = document.getElementById('canvas-wrapper');
+        const W = viewportWrap.clientWidth, H = viewportWrap.clientHeight;
+        mainScene = new THREE.Scene(); 
+        
+        mainScene.background = new THREE.Color('#141e30'); 
+        mainScene.fog = new THREE.FogExp2('#141e30', 0.015); 
+        
+        mainCamera = new THREE.PerspectiveCamera(55, W / H, 0.1, 1000);
+        mainCamera.position.set(0, 4.8, 9.0); mainCamera.lookAt(0, 1.0, -2.0);
+        
+        mainRenderer = new THREE.WebGLRenderer({ antialias: true }); 
+        mainRenderer.setSize(W, H);
+        mainRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        viewportWrap.innerHTML = ""; viewportWrap.appendChild(mainRenderer.domElement);
+
+        mainScene.add(new THREE.AmbientLight('#ffffff', 0.6));
+        
+        const sunLight = new THREE.DirectionalLight('#fffde7', 1.0); 
+        sunLight.position.set(20, 45, -35); 
+        mainScene.add(sunLight);
+
+        runwayTracksArray = [];
+        for (let i = 0; i < 5; i++) {
+            const trackGroup = new THREE.Group();
+            const roadPlane = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 40), new THREE.MeshStandardMaterial({ color: '#1c2331', roughness: 0.85 }));
+            roadPlane.rotation.x = -Math.PI / 2; 
+            trackGroup.add(roadPlane);
+
+            const leftBorder = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 40), new THREE.MeshBasicMaterial({ color: '#00f0ff' }));
+            leftBorder.rotation.x = -Math.PI / 2; leftBorder.position.set(-4.2, 0.01, 0);
+            trackGroup.add(leftBorder);
+
+            const rightBorder = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 40), new THREE.MeshBasicMaterial({ color: '#00f0ff' }));
+            rightBorder.rotation.x = -Math.PI / 2; rightBorder.position.set(4.2, 0.01, 0);
+            trackGroup.add(rightBorder);
+
+            for(let m = 0; m < 4; m++) {
+                const dash1 = new THREE.Mesh(new THREE.PlaneGeometry(0.08, 4), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
+                dash1.rotation.x = -Math.PI / 2; dash1.position.set(-1.4, 0.01, -15 + (m * 10));
+                trackGroup.add(dash1);
+
+                const dash2 = new THREE.Mesh(new THREE.PlaneGeometry(0.08, 4), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
+                dash2.rotation.x = -Math.PI / 2; dash2.position.set(1.4, 0.01, -15 + (m * 10));
+                trackGroup.add(dash2);
+            }
+
+            const leftGrass = new THREE.Mesh(new THREE.PlaneGeometry(120, 40), new THREE.MeshStandardMaterial({ color: '#0b0f19', roughness: 0.9 }));
+            leftGrass.rotation.x = -Math.PI / 2; leftGrass.position.x = -64.3; trackGroup.add(leftGrass);
+
+            const rightGrass = new THREE.Mesh(new THREE.PlaneGeometry(120, 40), new THREE.MeshStandardMaterial({ color: '#0b0f19', roughness: 0.9 }));
+            rightGrass.rotation.x = -Math.PI / 2; rightGrass.position.x = 64.3; trackGroup.add(rightGrass);
+
+            for(let j = 0; j < 5; j++) {
+                const treeL = create3DTreeMesh(); treeL.position.set(-5.5 - Math.random()*25, 0, -18 + j * 9); trackGroup.add(treeL);
+                const treeR = create3DTreeMesh(); treeR.position.set(5.5 + Math.random()*25, 0, -18 + j * 9); trackGroup.add(treeR);
+            }
+
+            trackGroup.position.z = -i * 40; 
+            mainScene.add(trackGroup); 
+            runwayTracksArray.push(trackGroup);
+        }
+    }
+
+    // ==========================================
+    // 6. GAMEPLAY LOGIC & PHYSICS SYSTEM
+    // ==========================================
+    function spawnDynamicTrafficEntities() {
+        if (!GameState.isPlaying || GameState.isGameOver) return;
+        const currentTime = Date.now();
+        let spawnDelay = Math.max(300, 1100 / GameState.currentSpeedMultiplier);
+        
+        if (currentTime - GameState.lastSpawnTime > spawnDelay) {
+            GameState.lastSpawnTime = currentTime;
+            const targetLane = Math.floor(Math.random() * 3);
+            
+            if(Math.random() > 0.35) {
+                const trafficInstance = createDetailedRandomTrafficMesh();
+                trafficInstance.mesh.position.set(structuralLaneVectors[targetLane], 0, -65);
+                mainScene.add(trafficInstance.mesh);
+                activeEntitiesArray.push({ 
+                    mesh: trafficInstance.mesh, speed: 0.38,
+                    radX: trafficInstance.radiusX, radZ: trafficInstance.radiusZ,
+                    lane: targetLane, nearMissChecked: false
+                });
+            } else {
+                const cMesh = createCoinMesh();
+                cMesh.position.set(structuralLaneVectors[targetLane], 0.35, -65);
+                mainScene.add(cMesh);
+                goldCoinsArray.push(cMesh);
+            }
+        }
+    }
+
+    function triggerNearMissEffect() {
+        const now = Date.now();
+        if(now - GameState.lastNearMissTime < 2500) { GameState.comboCount++; } else { GameState.comboCount = 1; }
+        GameState.lastNearMissTime = now;
+
+        let bonusEarned = 50 * GameState.comboCount;
+        GameState.coins += bonusEarned;
+        GameState.coinsCollectedThisRun += bonusEarned;
+        document.getElementById('hud-coins-val').innerText = GameState.coins;
+        
+        const pop = document.getElementById('near-miss-pop');
+        pop.innerText = `🔥 ULTRA NEAR MISS! +${bonusEarned}`;
+        pop.style.display = 'block';
+        pop.style.transform = 'translate(-50%, -50%) scale(1.1)';
+        
+        const comboPop = document.getElementById('combo-pop');
+        if(GameState.comboCount > 1) {
+            comboPop.innerText = `COMBO X${GameState.comboCount}!`;
+            comboPop.style.display = 'block';
+        }
+
+        setTimeout(() => {
+            pop.style.transform = 'translate(-50%, -50%) scale(0.5)';
+            pop.style.display = 'none';
+            comboPop.style.display = 'none';
+        }, 500);
+    }
+
+    function executeMainGamePhysicsLoop() {
+        if (!GameState.isPlaying || GameState.isGameOver) return;
+        const time = Date.now();
+        
+        if (time - GameState.scoreTimerTracker >= 1000) {
+            GameState.scoreTimerTracker = time;
+            GameState.totalScore++;
+            document.getElementById('hud-score-val').innerText = GameState.totalScore + "s";
+            
+            let velocityBase = 0.035 + (GameState.speedLvl * 0.005);
+            GameState.currentSpeedMultiplier = Math.min(3.0, 1.0 + (GameState.totalScore * velocityBase));
+
+            let currentKmhDisplay = Math.floor(100 + (GameState.totalScore * 4.5 * GameState.currentSpeedMultiplier));
+            document.getElementById('hud-speed-val').innerText = `${currentKmhDisplay} km/h`;
+
+            GameState.fuel = Math.max(0, GameState.fuel - 1.5);
+            document.getElementById('hud-fuel-fill').style.width = `${GameState.fuel}%`;
+            if(GameState.fuel <= 0) { executePlayerDamageImpactSystem(); }
+        }
+
+        let lerpSpeed = 0.14 + (GameState.handlingLvl * 0.04);
+        playerVehicleMesh.position.x += (structuralLaneVectors[GameState.currentLane] - playerVehicleMesh.position.x) * lerpSpeed;
+
+        let roadFlowSpeed = 0.45 * GameState.currentSpeedMultiplier;
+        runwayTracksArray.forEach(track => { track.position.z += roadFlowSpeed; if (track.position.z > 40) track.position.z -= 200; });
+
+        for (let k = goldCoinsArray.length - 1; k >= 0; k--) {
+            const coin = goldCoinsArray[k]; coin.position.z += roadFlowSpeed; coin.rotation.y += 0.05;
+
+            if(GameState.perkMagnetOwned) {
+                let d = coin.position.distanceTo(playerVehicleMesh.position);
+                if(d < 12) {
+                    coin.position.x += (playerVehicleMesh.position.x - coin.position.x) * 0.25;
+                    coin.position.z += (playerVehicleMesh.position.z - coin.position.z) * 0.25;
+                }
+            }
+            if(coin.position.z > 12) { mainScene.remove(coin); goldCoinsArray.splice(k, 1); continue; }
+
+            if(Math.abs(playerVehicleMesh.position.x - coin.position.x) < 0.8 && Math.abs(playerVehicleMesh.position.z - coin.position.z) < 1.3) {
+                mainScene.remove(coin); goldCoinsArray.splice(k, 1);
+                GameState.coins += 1; 
+                GameState.coinsCollectedThisRun += 1;
+                document.getElementById('hud-coins-val').innerText = GameState.coins;
+            }
+        }
+
+        for (let i = activeEntitiesArray.length - 1; i >= 0; i--) {
+            const entity = activeEntitiesArray[i]; 
+            entity.mesh.position.z += (entity.speed * GameState.currentSpeedMultiplier);
+            if (entity.mesh.position.z > 15) { mainScene.remove(entity.mesh); activeEntitiesArray.splice(i, 1); continue; }
+            
+            let dynamicBoundX = entity.radX + 0.65;
+            let dynamicBoundZ = entity.radZ + 1.25;
+
+            if (!entity.nearMissChecked && Math.abs(playerVehicleMesh.position.z - entity.mesh.position.z) < 1.1) {
+                let lateralDistance = Math.abs(playerVehicleMesh.position.x - entity.mesh.position.x);
+                if (lateralDistance > dynamicBoundX && lateralDistance < (dynamicBoundX + 0.38)) {
+                    entity.nearMissChecked = true;
+                    triggerNearMissEffect();
+                }
+            }
+
+            if (Math.abs(playerVehicleMesh.position.x - entity.mesh.position.x) < dynamicBoundX && Math.abs(playerVehicleMesh.position.z - entity.mesh.position.z) < dynamicBoundZ) {
+                mainScene.remove(entity.mesh); activeEntitiesArray.splice(i, 1);
+                if (GameState.perkShieldOwned) {
+                    GameState.perkShieldOwned = false;
+                    alert("🛡️ PLASMA ENERGY SHIELD COMPROMISED!");
+                    document.getElementById('perk-sh-pill').remove();
+                    continue;
+                }
+                executePlayerDamageImpactSystem();
+            }
+        }
+    }
+
+    function executePlayerDamageImpactSystem() {
+        GameState.playerHP -= 1;
+        let heartsStr = ""; for (let i = 0; i < GameState.playerHP; i++) heartsStr += "❤️";
+        document.getElementById('hud-hearts-val').innerText = heartsStr === "" ? "💀 DETONATED" : heartsStr;
+        if (GameState.playerHP <= 0) {
+            GameState.isPlaying = false;
+            document.getElementById('road-touch-grid').style.display = 'none';
+            if (!GameState.hasRevivedThisRun) {
+                document.getElementById('revive-terminal').style.display = 'flex';
+                launchUnityVideoAdPlacement(UnityAdsConfig.interstitialPlacementId, () => {
+                    console.log("Interstitial post crash ad processed.");
+                });
+            } else {
+                triggerTerminalGameOverSequence();
+            }
+        }
+    }
+
+    function triggerTerminalGameOverSequence() {
+        document.getElementById('revive-terminal').style.display = 'none';
+        GameState.isPlaying = false; GameState.isGameOver = true;
+        document.getElementById('game-hud').style.display = 'none';
+        document.getElementById('road-touch-grid').style.display = 'none';
+        
+        document.getElementById('final-score-lbl').innerText = GameState.totalScore;
+        document.getElementById('final-coins-lbl').innerText = GameState.coinsCollectedThisRun;
+
+        let outcomeLbl = document.getElementById('bet-outcome-msg');
+        if(GameState.betActive) {
+            if(GameState.totalScore >= 30) {
+                GameState.coins += 200;
+                outcomeLbl.innerText = "🎉 SYSTEMS RISK BOND DECLARED PROFITABLE! +200";
+                outcomeLbl.style.color = "#39ff14";
+            } else {
+                outcomeLbl.innerText = "❌ POSITION LIQUIDATED: RECOVERY UNREALIZED.";
+                outcomeLbl.style.color = "#ff4b4b";
+            }
+            GameState.betActive = false;
+            document.getElementById('bet-status-lbl').innerText = "NO SYSTEM BONDED";
+            document.getElementById('bet-status-lbl').style.color = "#ff4b4b";
+        } else { outcomeLbl.innerText = ""; }
+        
+        updateDashboardWalletBalances();
+        document.getElementById('gameover-terminal').style.display = 'flex';
+    }
+
+    function startCoreGameplayFlow() {
+        document.getElementById('setup-menu-panel').style.display = 'none'; 
+        document.getElementById('game-hud').style.display = 'block';
+        document.getElementById('road-touch-grid').style.display = 'flex';
+        
+        const perksBox = document.getElementById('perks-display'); perksBox.innerHTML = "";
+        if(GameState.perkMagnetOwned) perksBox.innerHTML += `<div class="hud-pill" id="perk-mg-pill" style="background:#ffcc00; font-size:0.65rem; padding:3px 6px; color:#000;">🧲 COBALT</div>`;
+        if(GameState.perkShieldOwned) perksBox.innerHTML += `<div class="hud-pill" id="perk-sh-pill" style="background:#39ff14; font-size:0.65rem; padding:3px 6px; color:#000;">🛡️ PLASMA</div>`;
+        if(GameState.perkNitroOwned) perksBox.innerHTML += `<div class="hud-pill" id="perk-nt-pill" style="background:#00f0ff; font-size:0.65rem; padding:3px 6px; color:#000;">🚀 FLUID</div>`;
+
+        buildThreeEngineWorld();
+        playerVehicleMesh = createPlayerCarMesh(GameState.equippedColor);
+        playerVehicleMesh.position.set(structuralLaneVectors[1], 0, 4);
+        mainScene.add(playerVehicleMesh);
+        
+        activeEntitiesArray = []; goldCoinsArray = [];
+        GameState.totalScore = 0; GameState.currentSpeedMultiplier = 1.0; GameState.playerHP = 3;
+        GameState.coinsCollectedThisRun = 0;
+        document.getElementById('hud-hearts-val').innerText = "❤️❤️❤️";
+        document.getElementById('hud-score-val').innerText = "0s";
+        document.getElementById('hud-speed-val').innerText = "100 km/h";
+        document.getElementById('hud-fuel-fill').style.width = `${GameState.fuel}%`;
+
+        GameState.currentLane = 1; GameState.isPlaying = true; GameState.isGameOver = false;
+        GameState.hasRevivedThisRun = false; GameState.scoreTimerTracker = Date.now();
+        
+        setTimeout(() => {
+            GameState.perkMagnetOwned = false; GameState.perkNitroOwned = false;
+            const m = document.getElementById('perk-mg-pill'); if(m) m.remove();
+            const n = document.getElementById('perk-nt-pill'); if(n) n.remove();
+        }, 10000);
+    }
+
+    // ==========================================
+    // 7. UI TRIGGERS & AD INTERACTION EVENT HANDLERS
+    // ==========================================
+    function setupMenuInteractionTriggers() {
+        document.getElementById('tab-garage').onclick = () => { drawGarageShopItemsSelectionGrid(); document.getElementById('sub-garage').style.display = 'flex'; };
+        document.getElementById('tab-upgrade').onclick = () => { updateDashboardWalletBalances(); document.getElementById('sub-upgrade').style.display = 'flex'; };
+        document.getElementById('tab-bet').onclick = () => { document.getElementById('sub-bet').style.display = 'flex'; };
+        document.getElementById('tab-loot').onclick = () => { document.getElementById('sub-loot').style.display = 'flex'; };
+
+        document.getElementById('close-garage-btn').onclick = () => { document.getElementById('sub-garage').style.display = 'none'; };
+        document.getElementById('close-upgrade-btn').onclick = () => { document.getElementById('sub-upgrade').style.display = 'none'; };
+        document.getElementById('close-bet-btn').onclick = () => { document.getElementById('sub-bet').style.display = 'none'; };
+        document.getElementById('close-loot-btn').onclick = () => { document.getElementById('sub-loot').style.display = 'none'; };
+
+        document.getElementById('zone-left').onclick = () => { if(GameState.isPlaying && !GameState.isPaused) GameState.currentLane = 0; };
+        document.getElementById('zone-center').onclick = () => { if(GameState.isPlaying && !GameState.isPaused) GameState.currentLane = 1; };
+        document.getElementById('zone-right').onclick = () => { if(GameState.isPlaying && !GameState.isPaused) GameState.currentLane = 2; };
+
+        document.getElementById('upgrade-handling-action').onclick = () => {
+            if (GameState.coins >= 500) { GameState.coins -= 500; GameState.handlingLvl++; updateDashboardWalletBalances(); }
+        };
+        document.getElementById('upgrade-speed-action').onclick = () => {
+            if (GameState.coins >= 600) { GameState.coins -= 600; GameState.speedLvl++; updateDashboardWalletBalances(); }
+        };
+        document.getElementById('refuel-tank-action').onclick = () => {
+            if (GameState.coins >= 200) { GameState.coins -= 200; GameState.fuel = 100; updateDashboardWalletBalances(); }
+        };
+
+        document.getElementById('buy-magnet-btn').onclick = () => {
+            if(GameState.coins >= 500) { GameState.coins -= 500; GameState.perkMagnetOwned = true; updateDashboardWalletBalances(); }
+        };
+        document.getElementById('buy-shield-btn').onclick = () => {
+            if(GameState.coins >= 700) { GameState.coins -= 700; GameState.perkShieldOwned = true; updateDashboardWalletBalances(); }
+        };
+        document.getElementById('buy-nitro-btn').onclick = () => {
+            if(GameState.coins >= 400) { GameState.coins -= 400; GameState.perkNitroOwned = true; updateDashboardWalletBalances(); }
+        };
+
+        document.getElementById('place-bet-btn').onclick = () => {
+            if(GameState.coins >= 100) {
+                GameState.coins -= 100; GameState.betActive = true; updateDashboardWalletBalances();
+                document.getElementById('bet-status-lbl').innerText = "SYSTEM ACTIVE: MATRIX TIME REVEALED";
+                document.getElementById('bet-status-lbl').style.color = "#39ff14";
+            }
+        };
+
+        document.getElementById('buy-loot-btn').onclick = () => {
+            if(GameState.coins >= 200) {
+                document.getElementById('sub-loot').style.display = 'none'; 
+                GameState.coins -= 200;
+                let randomRoll = Math.random();
+                if(randomRoll < 0.4) { GameState.perkMagnetOwned = true; }
+                else if(randomRoll < 0.8) { GameState.coins += 350; }
+                else { GameState.perkShieldOwned = true; }
+                updateDashboardWalletBalances();
+            }
+        };
+
+        // FREE CREDITS BUTTON
+        document.getElementById('ad-free-coins-btn').onclick = () => {
+            launchUnityVideoAdPlacement(UnityAdsConfig.rewardedPlacementId, () => {
+                GameState.coins += 200; 
+                updateDashboardWalletBalances();
+            });
+        };
+
+        document.getElementById('lucky-spin-btn').onclick = () => {
+            if (GameState.coins < 150) return;
+            GameState.coins -= 150; updateDashboardWalletBalances();
+            GameState.currentSpinReward = Math.floor(Math.random() * 500) + 100;
+            document.getElementById('base-prize-txt').innerText = GameState.currentSpinReward;
+            document.getElementById('actual-wheel').style.transform = "rotate(0deg)";
+            document.getElementById('trigger-wheel-spin-btn').style.display = "block";
+            document.getElementById('skip-wheel-spin-btn').style.display = "block";
+            document.getElementById('claim-final-coins-btn').style.display = "none";
+            document.getElementById('multiplier-wheel-overlay').style.display = "flex";
+        };
+
+        // WHEEL MULTIPLIER
+        document.getElementById('trigger-wheel-spin-btn').onclick = () => {
+            launchUnityVideoAdPlacement(UnityAdsConfig.rewardedPlacementId, () => {
+                document.getElementById('trigger-wheel-spin-btn').style.display = "none";
+                document.getElementById('skip-wheel-spin-btn').style.display = "none";
+                const config = [{m:2,a:1845}, {m:3,a:1935}, {m:1,a:2025}, {m:5,a:2115}];
+                const pick = config[Math.floor(Math.random() * config.length)];
+                GameState.currentMultiplier = pick.m;
+                document.getElementById('actual-wheel').style.transform = `rotate(-${pick.a}deg)`;
+                setTimeout(() => {
+                    let total = GameState.currentSpinReward * GameState.currentMultiplier;
+                    document.getElementById('claim-final-coins-btn').innerText = `🎁 EXTRACT ${total} CREDITS`;
+                    document.getElementById('claim-final-coins-btn').style.display = "block";
+                }, 3600);
+            });
+        };
+        
+        document.getElementById('skip-wheel-spin-btn').onclick = () => {
+            GameState.currentMultiplier = 1;
+            document.getElementById('trigger-wheel-spin-btn').style.display = "none";
+            document.getElementById('skip-wheel-spin-btn').style.display = "none";
+            document.getElementById('claim-final-coins-btn').innerText = `🎁 EXTRACT ${GameState.currentSpinReward} CREDITS`;
+            document.getElementById('claim-final-coins-btn').style.display = "block";
+        };
+        document.getElementById('claim-final-coins-btn').onclick = () => {
+            GameState.coins += (GameState.currentSpinReward * GameState.currentMultiplier);
+            updateDashboardWalletBalances();
+            document.getElementById('multiplier-wheel-overlay').style.display = "none";
+        };
+
+        document.getElementById('launch-mission-btn').onclick = () => {
+            startCoreGameplayFlow();
+        };
+
+        document.getElementById('hud-pause-btn').onclick = () => { GameState.isPaused = true; document.getElementById('pause-modal').style.display = 'flex'; };
+        document.getElementById('pause-resume-btn').onclick = () => { GameState.isPaused = false; document.getElementById('pause-modal').style.display = 'none'; };
+        document.getElementById('pause-quit-btn').onclick = () => { window.location.reload(); };
+        document.getElementById('btn-skip-revive').onclick = () => { triggerTerminalGameOverSequence(); };
+        
+        // CRASH REVIVE SEQUENCER
+        document.getElementById('btn-revive-ad').onclick = () => {
+            launchUnityVideoAdPlacement(UnityAdsConfig.rewardedPlacementId, () => {
+                GameState.hasRevivedThisRun = true; GameState.playerHP = 3; GameState.fuel = 100;
+                document.getElementById('hud-hearts-val').innerText = "❤️❤️❤️";
+                document.getElementById('revive-terminal').style.display = 'none';
+                document.getElementById('road-touch-grid').style.display = 'flex';
+                GameState.isPlaying = true; GameState.scoreTimerTracker = Date.now();
+            });
+        };
+
+        // GAME OVER MULTIPLIER
+        document.getElementById('btn-double-coins-ad').onclick = () => {
+            launchUnityVideoAdPlacement(UnityAdsConfig.rewardedPlacementId, () => {
+                GameState.coins += GameState.coinsCollectedThisRun * 4; 
+                updateDashboardWalletBalances();
+                document.getElementById('btn-double-coins-ad').style.display = 'none';
+            });
+        };
+
+        document.getElementById('btn-reboot-run').onclick = () => { window.location.reload(); };
+        document.getElementById('daily-banner').onclick = () => { if(!GameState.dailyClaimed){ GameState.coins += 100; updateDashboardWalletBalances(); GameState.dailyClaimed = true; } };
+    }
+
+    function drawGarageShopItemsSelectionGrid() {
+        const holder = document.getElementById('garage-holder'); holder.innerHTML = "";
+        GameState.skins.forEach((skin, idx) => {
+            const box = document.createElement('div'); box.className = 'grid-box';
+            box.innerHTML = `<div><b>${skin.name}</b></div>`;
+            const btn = document.createElement('button'); btn.className = 'btn-action';
+            
+            if(skin.price && !skin.purchased) {
+                btn.innerText = "UNLOCK";
+                btn.onclick = (e) => {
+                    e.stopPropagation();
+                    if(GameState.coins >= skin.price) {
+                        GameState.coins -= skin.price; skin.purchased = true;
+                        updateDashboardWalletBalances(); drawGarageShopItemsSelectionGrid();
+                    }
+                };
+            } else {
+                btn.innerText = "EQUIP"; btn.style.background = "#39ff14";
+                btn.onclick = () => { GameState.equippedColor = skin.color; };
+            }
+            box.appendChild(btn); holder.appendChild(box);
+        });
+    }
+
+    // ==========================================
+    // 8. ANIMATION CLOCK TICK RUNTIME
+    // ==========================================
+    function coreEngineRuntimeTick() {
+        requestAnimationFrame(coreEngineRuntimeTick);
+        if(GameState.isPlaying && !GameState.isPaused) { executeMainGamePhysicsLoop(); spawnDynamicTrafficEntities(); }
+        if(mainRenderer && mainScene && mainCamera) mainRenderer.render(mainScene, mainCamera);
+    }
+
+    // Runtime Engine Execution
+    setupMenuInteractionTriggers();
+    updateDashboardWalletBalances();
+    coreEngineRuntimeTick();
+    </script>
+</body>
+</html>
